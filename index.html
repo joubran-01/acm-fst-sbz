@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05233a">
+  <title>ACM FST-SBZ — Student Club</title>
+  <meta name="description" content="ACM FST-SBZ is the student club of the Association for Computing Machinery at FST Sidi Bouzid. Founded in April 2026: formations, workshops and hackathons in competitive programming, AI and development.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Boot / loading screen -->
+  <div aria-hidden="true" id="boot-screen" class="boot-screen">
+    <div class="absolute grid-backdrop" style="position:absolute;inset:0;opacity:.6"></div>
+    <div style="position:absolute;width:18rem;height:18rem;border-radius:999px;background:#00a7c733;filter:blur(64px);pointer-events:none"></div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+      <div class="logo-ring"></div>
+      <img src="assets/logo.png" alt="" style="position:absolute;top:0;width:7rem;height:7rem">
+      <p class="boot-title">ACM FST-SBZ</p>
+      <div class="boot-bar"><span></span></div>
+      <div class="boot-meta"><span>Initialising</span><span class="pct">0%</span></div>
+    </div>
+    <p class="boot-hint">Press any key to skip</p>
+  </div>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="site-header" class="site-header">
+    <div class="container-page header-inner">
+      <a href="#top" class="brand" aria-label="ACM FST-SBZ — back to top">
+        <img src="assets/logo.png" alt="ACM FST-SBZ logo">
+        <span class="brand-name">ACM<span> FST-SBZ</span></span>
+      </a>
+
+      <nav class="nav-main" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#events">Events</a>
+        <a href="#competitions">Competitions</a>
+        <a href="#why-join">Why Join</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-amber desktop-only" href="join.html"><span>Join us</span></a>
+        <a class="btn-login" href="login.html">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Login
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#about">About</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#events">Events</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#why-join">Why Join</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+      <div class="mobile-actions">
+        <a class="btn-amber" href="join.html"><span>Join us</span></a>
+        <a class="btn-outline" href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section id="top" class="hero on-ink">
+      <div class="grid-backdrop" style="position:absolute;inset:0" aria-hidden="true"></div>
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+      <div class="float-squares" data-count="14" aria-hidden="true"></div>
+
+      <div class="container-page hero-grid">
+        <div>
+          <p class="eyebrow animate-rise" data-c="hero.eyebrow"><span class="dot"></span>Student Chapter — FST Sidi Bouzid</p>
+          <h1 class="text-display animate-rise" data-c="hero.title" style="--rise-delay:60ms">Advance Create <span class="brand-gradient-text">Master</span></h1>
+          <p class="hero-lead animate-rise" data-c="hero.lead" style="--rise-delay:120ms">
+            ACM FST-SBZ is the student club of the Association for Computing Machinery at the Faculty of Sciences and Techniques of Sidi Bouzid. Founded in April 2026, we run formations and hands-on workshops in programming, AI and development — with hackathons and competitions along the way.
+          </p>
+          <div class="hero-cta animate-rise" style="--rise-delay:180ms">
+            <a class="btn-amber" href="join.html"><span>Join us <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+            <a class="btn-outline" href="#about">Discover ACM</a>
+          </div>
+          <ul class="hero-facts animate-rise" style="--rise-delay:240ms">
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Founded April 2026 · FST Sidi Bouzid
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              Formations &amp; workshops
+            </li>
+            <li><span class="arrow">↳</span> Open to everyone</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <div class="hero-orbit inner"></div>
+          <img class="hero-logo" src="assets/logo.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AT A GLANCE ==================== -->
+    <section aria-label="At a glance" class="stats-band">
+      <div class="container-page">
+        <dl class="stats-grid">
+          <div class="reveal"><dd><span class="value">2026</span><span class="label">Founded in April</span></dd></div>
+          <div class="reveal" style="--reveal-delay:70ms"><dd><span class="value">2</span><span class="label">Focus tracks</span></dd></div>
+          <div class="reveal" style="--reveal-delay:140ms"><dd><span class="value">Weekly</span><span class="label">Formations &amp; workshops</span></dd></div>
+          <div class="reveal" style="--reveal-delay:210ms"><dd><span class="value">Free</span><span class="label">Open to everyone</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="section-padding" aria-labelledby="about-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">About<span class="rule"></span></p>
+          <h2 id="about-heading" class="text-display-sm" data-c="about.heading">What ACM is, and what we do with it at FST-SBZ</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-main reveal">
+            <h3>The Association for Computing Machinery</h3>
+            <p>Founded in 1947, ACM is the world's largest computing society — it publishes much of the field's research and awards the Turing Award. Its student chapters give members early access to that world: the literature, the competitions and the community.</p>
+
+            <h3 class="spaced">ACM FST-SBZ</h3>
+            <p>Founded at the Faculty of Sciences and Techniques of Sidi Bouzid in April 2026. We run on two tracks — Competitive Programming, and IA &amp; Development — with regular formations and hands-on workshops in programming, artificial intelligence, web and software development. On top of that: labs, hackathons, and competitions where you put what you learned to work. It's run by students, for anyone who wants to build.</p>
+          </article>
+
+          <aside class="about-side reveal" style="--reveal-delay:90ms">
+            <div class="card-interactive" style="padding:1.5rem">
+              <h4>Our mission</h4>
+              <p data-c="about.mission">A place to build real technical skill outside the curriculum — formations and weekly workshops on both tracks, projects to apply them, and hackathons to measure yourself. Open to everyone.</p>
+            </div>
+
+            <div>
+              <h4>Founder</h4>
+              <div class="founder-card">
+                <span class="founder-badge" aria-hidden="true">AA</span>
+                <div>
+                  <strong style="display:block;font-size:0.9375rem" data-c="about.founder">Adem Ammar</strong>
+                  <span style="font-size:0.875rem;color:var(--muted-foreground)">Founder — ACM FST-SBZ</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4>How we work</h4>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You learn by building, not by watching.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Two tracks, one club — you can follow both.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Beginners are the point, not an inconvenience.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Something happens every week, not once a semester.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Everything we run is free, and open to everyone.</span></li>
+              </ul>
+            </div>
+
+            <p class="side-note">A student club of the <a href="https://www.acm.org/" target="_blank" rel="noopener noreferrer">Association for Computing Machinery</a>, at the Faculty of Sciences and Techniques of Sidi Bouzid (FST-SBZ), Tunis.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRACKS ==================== -->
+    <section id="tracks" class="section-padding tracks" aria-labelledby="tracks-heading">
+      <div class="float-squares" data-count="9" aria-hidden="true"></div>
+      <div class="container-page" style="position:relative">
+        <div class="reveal section-head">
+          <p class="eyebrow">Tracks<span class="rule"></span></p>
+          <h2 id="tracks-heading" class="text-display-sm">Two tracks: Competitive Programming &amp; IA &amp; Development</h2>
+          <p>Every formation, workshop and challenge we run belongs to one of these two tracks. You are not asked to choose on day one — plenty of members follow both, and the first semester is for finding out which one you keep coming back to.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <div class="reveal">
+            <article class="card-interactive track-card">
+              <div class="track-head">
+                <span class="track-icon blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4M14 10h4M6 14h2v6M14 4h2v6"/></svg>
+                </span>
+                <div>
+                  <p class="track-kicker">Track 1 of 2</p>
+                  <h3>Competitive Programming</h3>
+                  <p class="track-sub">Algorithms, data structures, contests.</p>
+                </div>
+              </div>
+              <p class="track-desc">Solving hard problems fast and correctly. Weekly workshops take a topic — graphs, dynamic programming, number theory — then straight into problems you solve together. It feeds the teams we send to national competitions and the hackathons we join.</p>
+              <h4 class="track-covers-title">What it covers</h4>
+              <ul class="track-covers">
+                <li class="track-cover blue">
+                  <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4M14 10h4"/></svg>Algorithms &amp; Problem Solving</h5>
+                  <p>Complexity, data structures, graphs, dynamic programming — taught topic by topic, then practised on real problems.</p>
+                </li>
+                <li class="track-cover blue">
+                  <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/></svg>Contest Training</h5>
+                  <p>Timed practice under contest rules, team training in threes, and post-contest editorials on the intended solutions.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="reveal" style="--reveal-delay:90ms">
+            <article class="card-interactive track-card">
+              <div class="track-head">
+                <span class="track-icon amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>
+                </span>
+                <div>
+                  <p class="track-kicker">Track 2 of 2</p>
+                  <h3>IA &amp; Development</h3>
+                  <p class="track-sub">Programming, AI, web and software development.</p>
+                </div>
+              </div>
+              <p class="track-desc">Everything you use to build and ship real software: programming fundamentals, artificial intelligence and machine learning, web development, and the engineering habits that hold a project together. Hands-on from the first minute — you leave with something running on your own machine.</p>
+              <h4 class="track-covers-title">What it covers</h4>
+              <ul class="track-covers">
+                <li class="track-cover amber">
+                  <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517M6 18a4 4 0 0 1-2-7.464"/></svg>AI &amp; Machine Learning</h5>
+                  <p>From the ideas underneath to practical model training and evaluation, applied to problems you choose.</p>
+                </li>
+                <li class="track-cover amber">
+                  <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>Web &amp; Software Development</h5>
+                  <p>Front-end, back-end, version control and teamwork — building applications people actually use.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENTS ==================== -->
+    <section id="events" class="section-padding" aria-labelledby="events-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">Events<span class="rule"></span></p>
+          <h2 id="events-heading" class="text-display-sm">Formations, workshops &amp; club events</h2>
+          <p>Some events are a single evening of hands-on work; others bring the whole club together. Here you'll find the ones we've already run and the ones coming up — with photos, posters and videos from each.</p>
+        </div>
+
+        <h3 class="timeline-heading reveal">Past &amp; featured events</h3>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="card-interactive finished-card">
+              <div class="badges"><span class="badge finished">Terminé</span><span class="badge blue">Integration</span><span class="badge outline">14 October 2026</span></div>
+              <h4 class="card-title">Journée d'intégration</h4>
+              <p class="card-body">A welcome day to bring members together, present the club, and kick off the year in the ACM FST-SBZ spirit. See the video in the media gallery below.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--reveal-delay:80ms">
+            <div class="card-interactive finished-card">
+              <div class="badges"><span class="badge finished">Terminé</span><span class="badge amber">Collaboration</span><span class="badge outline">1 November 2026</span></div>
+              <h4 class="card-title">Journée ouverte — collaboration avec le Club Air-FST</h4>
+              <p class="card-body">An open day organized in collaboration with Club Air-FST, bringing students together around discovery, exchange, and shared activities. See the video in the media gallery below.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--reveal-delay:160ms">
+            <div class="card-interactive finished-card">
+              <div class="badges"><span class="badge finished">Terminé</span><span class="badge blue">Tech Day</span><span class="badge outline">Wednesday 2 December 2026 · Sidi Bouzid</span></div>
+              <h4 class="card-title">Tech Day — ACM FST-SBZ × IZ Academy</h4>
+              <p class="card-body">Une journée riche en savoir, en innovation et en partage : talks, workshop DevOps puis 48h de hackathon en ligne.</p>
+              <ul class="check-list" style="margin-top:1rem">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>13:30</strong> Tendances Web &amp; IA — Jacem Mestiri</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>14:15</strong> DevOps &amp; workshop — Ahmed Hajji</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>14:30</strong> Formations &amp; stages — Iyadh Achouri</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>15:00</strong> Explication du hackathon — concept de la compétition, Jacem Mestiri</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>48h en ligne</strong> · Thème : smart campus x Data &amp; IA · Équipes de 3 étudiants · 2 gagnants : formation DevOps offerte.</span></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="timeline-heading reveal" style="margin-top:2.5rem">Upcoming events</h3>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="card-interactive">
+              <div class="badges"><span class="badge soon">Coming next</span><span class="badge blue">Programme</span><span class="badge outline">To be announced</span></div>
+              <h4 class="card-title">More events on the way</h4>
+              <p class="card-body">The next formations, workshops and club events are in the programme. Dates and details will be announced here and on our social channels.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Media gallery: add items in js/media.js -->
+        <div class="media-panel reveal">
+          <div class="media-panel-head">
+            <div>
+              <h3>Event media</h3>
+              <p>Photos, posters and videos from our events.</p>
+            </div>
+            <div class="media-tabs" role="tablist" aria-label="Event media type">
+              <button type="button" class="media-tab" data-type="photos" role="tab" aria-selected="false">Photos</button>
+              <button type="button" class="media-tab" data-type="posters" role="tab" aria-selected="false">Posters</button>
+              <button type="button" class="media-tab active" data-type="videos" role="tab" aria-selected="true">Videos</button>
+            </div>
+          </div>
+          <div class="media-grid media-gallery" data-group="events" data-type="photos" hidden></div>
+          <div class="media-grid media-gallery" data-group="events" data-type="posters" hidden></div>
+          <div class="media-grid media-gallery" data-group="events" data-type="videos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPETITIONS ==================== -->
+    <section id="competitions" class="section-padding tracks" aria-labelledby="competitions-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">Competitions<span class="rule"></span></p>
+          <h2 id="competitions-heading" class="text-display-sm">Hackathons &amp; competitions</h2>
+          <p>Where the work becomes a deadline, a team and something that has to run. Our previous hackathon and what's coming next — with photos, posters and videos from every edition.</p>
+        </div>
+
+        <h3 class="timeline-heading reveal">Featured competition</h3>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="card-interactive finished-card">
+              <div class="badges"><span class="badge finished">Terminé</span><span class="badge amber">HackSprint</span><span class="badge outline">Competitive programming</span></div>
+              <h4 class="card-title">HackSprint FSTSBZ</h4>
+              <p class="card-body">🔥 Lancé le <strong>25 avril 2026</strong>. Put your algorithmic skills, logic and speed to the ultimate test. Solve high-level algorithmic problems — minimize execution time, maximize efficiency, and claim the trophy. Watch the competition video in the gallery below.</p>
+              <ul class="check-list" style="margin-top:1rem">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Team size:</strong> 1 to 3 members.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Challenge:</strong> high-level algorithmic problem solving.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Prizes:</strong> 🥇 1st place — 500 DT &nbsp;·&nbsp; 🥈 2nd place — 300 DT &nbsp;·&nbsp; 🥉 3rd place — 200 DT.</span></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="timeline-heading reveal" style="margin-top:2.5rem">Upcoming hackathons &amp; competitions</h3>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="card-interactive">
+              <div class="badges"><span class="badge soon">Programme</span><span class="badge blue">À venir</span><span class="badge outline">À annoncer</span></div>
+              <h4 class="card-title">More competitions on the way</h4>
+              <p class="card-body">The next hackathons and competitions are in the programme. Dates and details will be announced here and on our channels.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Media gallery: add items in js/media.js -->
+        <div class="media-panel reveal">
+          <div class="media-panel-head">
+            <div>
+              <h3>Competition media</h3>
+              <p>Photos, posters and videos from our hackathons and competitions.</p>
+            </div>
+            <div class="media-tabs" role="tablist" aria-label="Competition media type">
+              <button type="button" class="media-tab" data-type="photos" role="tab" aria-selected="false">Photos</button>
+              <button type="button" class="media-tab" data-type="posters" role="tab" aria-selected="false">Posters</button>
+              <button type="button" class="media-tab active" data-type="videos" role="tab" aria-selected="true">Videos</button>
+            </div>
+          </div>
+          <div class="media-grid media-gallery" data-group="competitions" data-type="photos" hidden></div>
+          <div class="media-grid media-gallery" data-group="competitions" data-type="posters" hidden></div>
+          <div class="media-grid media-gallery" data-group="competitions" data-type="videos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY JOIN ==================== -->
+    <section id="why-join" class="section-padding" aria-labelledby="why-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">Why join<span class="rule"></span></p>
+          <h2 id="why-heading" class="text-display-sm">What you actually get</h2>
+          <p>No promises about changing your life. Here is the concrete list.</p>
+        </div>
+
+        <ul class="why-grid">
+          <li class="reveal"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <h3>Skills you can demonstrate</h3>
+            <p>Structured practice in a domain you choose, with people who can tell you what you're getting wrong.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:70ms"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg></span>
+            <h3>Projects with other people</h3>
+            <p>Team work with real constraints — reviews, deadlines, and code that has to run on someone else's machine.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:140ms"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/></svg></span>
+            <h3>Formations &amp; workshops</h3>
+            <p>Regular sessions across the two tracks, on tools and topics the curriculum doesn't cover, or covers too late.</p>
+          </div></li>
+          <li class="reveal"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/></svg></span>
+            <h3>Hackathons to aim at</h3>
+            <p>Hackathons and competitions throughout the year — a reason to practise and a way to measure progress.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:70ms"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+            <h3>A network that outlasts the club</h3>
+            <p>Seniors and members across every specialisation at FST-SBZ — the people you'll ask for help for years.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:140ms"><div class="card-interactive why-card">
+            <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+            <h3>Career groundwork</h3>
+            <p>Internship and opportunity sharing, CV and interview practice, and experience worth putting on one.</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TEAM ==================== -->
+    <section id="team" class="section-padding tracks" aria-labelledby="team-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">Team<span class="rule"></span></p>
+          <h2 id="team-heading" class="text-display-sm">Meet the team</h2>
+          <p>The people who run the club and the sessions.</p>
+        </div>
+
+        <ul class="team-grid">
+          <li class="reveal"><article class="card-interactive team-card" data-member="aziz-hajji">
+            <span class="team-avatar"><span class="initials">AH</span></span>
+            <h3>Aziz Hajji</h3><p class="team-role">President</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:70ms"><article class="card-interactive team-card" data-member="ahmed-boussaoud">
+            <span class="team-avatar"><span class="initials">AB</span></span>
+            <h3>Ahmed Boussaoud</h3><p class="team-role">Vice President</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:140ms"><article class="card-interactive team-card" data-member="mariem-ben-romdhan">
+            <span class="team-avatar"><span class="initials">MR</span></span>
+            <h3>Mariem Ben Romdhan</h3><p class="team-role">General Secretary</p>
+          </article></li>
+          <li class="reveal"><article class="card-interactive team-card" data-member="rawen-badri">
+            <span class="team-avatar"><span class="initials">RB</span></span>
+            <h3>Rawen Badri</h3><p class="team-role">HR Manager</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:70ms"><article class="card-interactive team-card" data-member="mouhamed-bettaleb">
+            <span class="team-avatar"><span class="initials">MB</span></span>
+            <h3>Mouhamed Bettaleb</h3><p class="team-role">Head of Collaboration</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:140ms"><article class="card-interactive team-card" data-member="aziz-gharbi">
+            <span class="team-avatar"><span class="initials">AG</span></span>
+            <h3>Aziz Gharbi</h3><p class="team-role">Financial Manager</p>
+          </article></li>
+          <li class="reveal"><article class="card-interactive team-card" data-member="ridha-haouali">
+            <span class="team-avatar"><span class="initials">RH</span></span>
+            <h3>Ridha Haouali</h3><p class="team-role">Media Manager</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:70ms"><article class="card-interactive team-card" data-member="hedi-naouali">
+            <span class="team-avatar"><span class="initials">HN</span></span>
+            <h3>Hedi Naouali</h3><p class="team-role">Events Manager</p>
+          </article></li>
+          <li class="reveal" style="--reveal-delay:140ms"><article class="card-interactive team-card" data-member="khalil-chaalane">
+            <span class="team-avatar"><span class="initials">KC</span></span>
+            <h3>Khalil Chaalane</h3><p class="team-role">Marketing Manager</p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== JOIN US CTA ==================== -->
+    <section id="join" class="section-padding join-cta" aria-labelledby="join-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow" style="justify-content:center">Join us<span class="rule"></span></p>
+          <h2 id="join-heading" class="text-display-sm">Join ACM FST-SBZ</h2>
+          <p>Applications are open to everyone — no prior experience required. Pick a track, or both, and tell us what you want to learn.</p>
+        </div>
+
+        <ul class="join-perks">
+          <li class="reveal"><div class="card-interactive join-perk">
+            <span class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+            <h3>Everyone is eligible</h3>
+            <p>Any year, any specialisation. If you study at FST-SBZ, you can join.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:70ms"><div class="card-interactive join-perk">
+            <span class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>No experience needed</h3>
+            <p>Tell us what you want to learn. That is the whole requirement.</p>
+          </div></li>
+          <li class="reveal" style="--reveal-delay:140ms"><div class="card-interactive join-perk">
+            <span class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <h3>Three minutes</h3>
+            <p>Six short questions — we read every application and reply by email.</p>
+          </div></li>
+        </ul>
+
+        <div class="reveal" style="--reveal-delay:120ms">
+          <div class="join-cta-btn">
+            <a class="btn-amber" href="join.html"><span>Join us <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+            <p>Applications are open now — we reply by email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section-padding" aria-labelledby="contact-heading">
+      <div class="container-page">
+        <div class="reveal section-head">
+          <p class="eyebrow">Contact<span class="rule"></span></p>
+          <h2 id="contact-heading" class="text-display-sm">Follow what we're doing</h2>
+          <p>Sessions, results and announcements go out on our channels first. Reach us on any of them.</p>
+        </div>
+
+        <ul class="contact-grid">
+          <li class="reveal"><a class="card-interactive contact-card" href="https://www.facebook.com/profile.php?id=61577405011800" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.412c0-3.026 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.931-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg></span>
+            <span class="contact-text"><strong>Facebook</strong><span>facebook.com — ACM FST-SBZ</span></span>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a></li>
+          <li class="reveal" style="--reveal-delay:70ms"><a class="card-interactive contact-card" href="https://www.instagram.com/acm.fstsbz?utm_source=ig_web_button_share_sheet&amp;lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384 5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0Zm0 2.163c3.204 0 3.584.012 4.85.07 1.17.053 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03Zm0 3.678a6.162 6.162 0 1 0 0 12.323 6.162 6.162 0 0 0 0-12.323ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></span>
+            <span class="contact-text"><strong>Instagram</strong><span>instagram.com/acm.fstsbz</span></span>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a></li>
+          <li class="reveal" style="--reveal-delay:140ms"><a class="card-interactive contact-card" href="https://www.tiktok.com/@acm.fstsbz?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6s1.18-2.6 2.6-2.6c.27 0 .53.04.77.12V9.83a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V8.87a7.36 7.36 0 0 0 4.3 1.38V7.16a4.28 4.28 0 0 1-3.02-1.34Z"/></svg></span>
+            <span class="contact-text"><strong>TikTok</strong><span>tiktok.com/@acm.fstsbz</span></span>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a></li>
+          <li class="reveal"><a class="card-interactive contact-card" href="mailto:acm.fst.sbz@gmail.com">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span class="contact-text"><strong>Email</strong><span data-c="contact.email">acm.fst.sbz@gmail.com</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING BANNER ==================== -->
+    <section class="closing-banner on-ink">
+      <div class="grid-backdrop" aria-hidden="true"></div>
+      <div class="closing-glow" aria-hidden="true"></div>
+      <div class="float-squares" data-count="8" aria-hidden="true"></div>
+      <div class="container-page closing-content">
+        <img src="assets/logo.png" alt="" loading="lazy">
+        <h2>Ready to build with us?</h2>
+        <p>Come to the next formation, sign up for a workshop, or apply now — we'll find you.</p>
+        <div class="closing-actions">
+          <a class="btn-amber" href="join.html"><span>Join us <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+          <a class="btn-outline" href="#contact">Follow us first</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container-page">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="40" height="40" style="width:40px;height:40px"><span class="brand-name">ACM<span> FST-SBZ</span></span></a>
+          <p class="footer-desc" data-c="footer.desc">ACM FST-SBZ — a student club of the Association for Computing Machinery at the Faculty of Sciences and Techniques of Sidi Bouzid, Tunis. Founded April 2026.</p>
+          <ul class="social-row">
+            <li><a class="social-btn" href="https://www.facebook.com/profile.php?id=61577405011800" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.412c0-3.026 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.931-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg></a></li>
+            <li><a class="social-btn" href="https://www.instagram.com/acm.fstsbz?utm_source=ig_web_button_share_sheet&amp;lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384 5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0Zm0 2.163c3.204 0 3.584.012 4.85.07 1.17.053 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03Zm0 3.678a6.162 6.162 0 1 0 0 12.323 6.162 6.162 0 0 0 0-12.323ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></a></li>
+            <li><a class="social-btn" href="https://www.tiktok.com/@acm.fstsbz?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6s1.18-2.6 2.6-2.6c.27 0 .53.04.77.12V9.83a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V8.87a7.36 7.36 0 0 0 4.3 1.38V7.16a4.28 4.28 0 0 1-3.02-1.34Z"/></svg></a></li>
+            <li><a class="social-btn" href="mailto:acm.fst.sbz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="#about">About ACM</a></li>
+            <li><a href="#tracks">Our two tracks</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#competitions">Competitions</a></li>
+            <li><a href="#why-join">Why join us</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="join.html">Join us</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:acm.fst.sbz@gmail.com">acm.fst.sbz@gmail.com</a></li>
+            <li>Faculté des Sciences et Techniques</li>
+            <li>Sidi Bouzid, Tunis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> ACM FST-SBZ. All rights reserved.</p>
+        <p>Founded April 2026 · Association for Computing Machinery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Media lightbox -->
+  <div id="media-lightbox" class="media-lightbox" role="dialog" aria-modal="true" aria-label="Media preview">
+    <button type="button" class="close-lightbox" aria-label="Close preview">×</button>
+    <div class="lightbox-content"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/site-content.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

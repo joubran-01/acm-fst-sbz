@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05233a">
+  <title>Espace membre — ACM FST-SBZ</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/member.css">
+</head>
+<body class="portal-body">
+  <div id="portal-root"></div>
+  <div id="portal-toast" class="portal-toast" role="status" aria-live="polite"></div>
+  <div id="portal-modal" class="portal-modal" hidden>
+    <div class="portal-modal-backdrop" data-close-modal></div>
+    <div class="portal-modal-box card-interactive">
+      <button type="button" class="portal-modal-close" data-close-modal aria-label="Fermer">×</button>
+      <div id="portal-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/member.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

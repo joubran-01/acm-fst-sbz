@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05233a">
+  <title>Espace membre — ACM FST-SBZ</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/member.css">
+</head>
+<body class="auth-body">
+  <header class="on-ink" style="border-bottom:1px solid var(--ink-border)">
+    <div class="container-page header-inner">
+      <a href="index.html" class="brand" aria-label="ACM FST-SBZ — retour à l'accueil">
+        <img src="assets/logo.png" alt="ACM FST-SBZ logo" style="width:40px;height:40px">
+        <span class="brand-name">ACM<span> FST-SBZ</span></span>
+      </a>
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+        Retour au site
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="grid-backdrop" style="position:absolute;inset:0;opacity:.4" aria-hidden="true"></div>
+    <div class="float-squares" data-count="12" aria-hidden="true"></div>
+
+    <div class="auth-card card-interactive" id="auth-card">
+      <span class="login-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </span>
+      <p class="eyebrow" style="justify-content:center;margin-top:1.25rem">Espace membre</p>
+      <h1>ACM <span class="brand-gradient-text">FST-SBZ</span></h1>
+      <p class="auth-subtitle">Connectez-vous à votre espace ou créez votre compte membre.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Connexion ou inscription">
+        <button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Connexion</button>
+        <button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <div id="auth-setup"></div>
+      <div id="auth-alert" class="auth-alert" role="alert" hidden></div>
+
+      <!-- SIGN IN -->
+      <form id="signin-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="signin-email">Adresse Gmail</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" placeholder="prenom.nom@gmail.com" required>
+        </div>
+        <div class="field">
+          <label for="signin-password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+            <button type="button" class="toggle-pass" aria-label="Afficher le mot de passe" data-target="signin-password">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-amber auth-submit"><span>Se connecter <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>
+        <p class="auth-switch">Pas encore de compte ? <button type="button" class="link-btn" data-go="signup">Créer un compte (Sign Up)</button></p>
+      </form>
+
+      <!-- SIGN UP -->
+      <form id="signup-form" class="auth-form" hidden novalidate>
+        <div class="auth-row">
+          <div class="field">
+            <label for="signup-first">Prénom</label>
+            <input id="signup-first" name="first_name" type="text" autocomplete="given-name" placeholder="Prénom" required>
+          </div>
+          <div class="field">
+            <label for="signup-last">Nom</label>
+            <input id="signup-last" name="last_name" type="text" autocomplete="family-name" placeholder="Nom" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-email">Gmail</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="prenom.nom@gmail.com" required>
+        </div>
+        <div class="field">
+          <label for="signup-phone">Numéro de téléphone</label>
+          <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+216 XX XXX XXX" required>
+        </div>
+        <div class="field">
+          <label for="signup-post">Poste dans le club</label>
+          <select id="signup-post" name="post_id" required>
+            <option value="">— Choisissez votre poste —</option>
+          </select>
+          <small class="field-hint">Les postes uniques déjà occupés ne sont plus proposés. Seul le technicien peut les libérer.</small>
+        </div>
+        <div class="field">
+          <label for="signup-password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum" minlength="8" required>
+            <button type="button" class="toggle-pass" aria-label="Afficher le mot de passe" data-target="signup-password">👁</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-confirm">Confirmer le mot de passe</label>
+          <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe" minlength="8" required>
+        </div>
+        <button type="submit" class="btn-amber auth-submit"><span>Créer mon compte <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>
+        <p class="auth-switch">Déjà membre ? <button type="button" class="link-btn" data-go="signin">Se connecter</button></p>
+      </form>
+
+      <div id="auth-info" class="auth-info" hidden></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-page">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
+        <p>© <span data-year>2026</span> ACM FST-SBZ.</p>
+        <a href="index.html" class="back-link">Retour au site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
