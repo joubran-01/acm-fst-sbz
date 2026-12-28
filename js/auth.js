@@ -46,6 +46,19 @@
     b.textContent = input.type === "password" ? "👁" : "🙈";
   }));
 
+  // Seules les adresses se terminant par @gmail.com sont acceptées à l'inscription.
+  function isGmail(value) {
+    return /^[^\s@]+@gmail\.com$/i.test(String(value || "").trim());
+  }
+
+  // Téléphone tunisien : +216 suivi exactement de 8 chiffres (espaces acceptés à la saisie).
+  function normalizePhone(value) {
+    return String(value || "").replace(/[\s.\-()]/g, "");
+  }
+  function isValidPhone216(value) {
+    return /^\+216\d{8}$/.test(normalizePhone(value));
+  }
+
   const CATEGORY_LABELS = {
     bureau: "Membres du bureau (9)",
     assistant_bureau: "Assistants des membres du bureau",
@@ -113,13 +126,23 @@
     const first_name = signupForm.first_name.value.trim();
     const last_name = signupForm.last_name.value.trim();
     const email = signupForm.email.value.trim();
-    const phone = signupForm.phone.value.trim();
+    const phone = normalizePhone(signupForm.phone.value);
     const post_id = signupForm.post_id.value;
     const password = signupForm.password.value;
     const confirm = signupForm.confirm.value;
 
     if (!first_name || !last_name || !email || !phone || !post_id) {
       alertMsg("Merci de remplir tous les champs et de choisir votre poste.", true); return;
+    }
+    if (!isGmail(email)) {
+      alertMsg("Adresse non acceptée : vous devez vous inscrire avec une adresse qui se termine par @gmail.com.", true);
+      signupForm.email.focus();
+      return;
+    }
+    if (!isValidPhone216(phone)) {
+      alertMsg("Numéro de téléphone invalide : il doit commencer par +216 suivi de 8 chiffres (ex. +216 20 123 456).", true);
+      signupForm.phone.focus();
+      return;
     }
     if (password.length < 8) { alertMsg("Le mot de passe doit contenir au moins 8 caractères.", true); return; }
     if (password !== confirm) { alertMsg("Les deux mots de passe ne correspondent pas.", true); return; }

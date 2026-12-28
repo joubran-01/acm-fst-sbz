@@ -15,7 +15,7 @@
 
   const S = {
     db: null, user: null, profile: null,
-    posts: [], profiles: [], teamLinks: [], missions: [], comments: [],
+    posts: [], profiles: [], teamLinks: [], missions: [], comments: [], events: [],
     forums: [], messages: [], applications: [], siteContent: {}, activity: [],
     view: "dashboard", forumId: null, appFilter: "new", forumChannel: null
   };
@@ -84,6 +84,11 @@
   function isBureau() { return S.profile && (S.profile.role === "bureau" || isAdminBureau() || isTech()); }
   function isRH() { return S.profile && S.profile.post_id === "responsable_rh"; }
   function isAssistant() { return S.profile && S.profile.role === "assistant"; }
+  function canManageEvents() {
+    return isTech() || (S.profile && (S.profile.post_id === "president" || S.profile.post_id === "vice_president"));
+  }
+  function normalizePhone(v) { return String(v || "").replace(/[\s.\-()]/g, ""); }
+  function isValidPhone216(v) { return /^\+216\d{8}$/.test(normalizePhone(v)); }
   function postLabel(id) { const p = S.posts.find(x => x.id === id); return p ? p.label : id || "—"; }
   function profileById(id) { return S.profiles.find(p => p.id === id); }
   function avatarHTML(p, cls) {
@@ -108,7 +113,8 @@
       db.from("forums").select("*").order("created_at"),
       db.from("forum_messages").select("*").order("created_at", { ascending: false }).limit(300),
       db.from("activity_log").select("*").order("created_at", { ascending: false }).limit(100),
-      db.from("site_content").select("*")
+      db.from("site_content").select("*"),
+      db.from("events").select("*").order("event_date", { ascending: false, nullsFirst: false })
     ];
     const res = await Promise.all(requests);
     S.posts = res[0].data || [];
@@ -120,6 +126,7 @@
     S.activity = res[6].data || [];
     const sc = (res[7].data || []).find(x => x.key === "home");
     S.siteContent = sc ? sc.value : {};
+    S.events = res[8] && res[8].data ? res[8].data : [];
 
     if (isTech() || isRH()) {
       const { data } = await db.from("applications").select("*").order("created_at", { ascending: false }).limit(500);
@@ -144,7 +151,7 @@
 
   function accessibleMissions() {
     return S.missions.filter(m => {
-      if (isTech() || m.scope_manager_id === null) return true;
+      if (isTech() || isAdminBureau() || m.scope_manager_id === null) return true;
       if (m.scope_manager_id === S.user.id || m.created_by === S.user.id || m.assigned_to === S.user.id) return true;
       const linkedManagers = S.teamLinks.filter(l => l.assistant_id === S.user.id).map(l => l.manager_id);
       return linkedManagers.includes(m.scope_manager_id);
@@ -159,6 +166,7 @@
       { id: "my-missions", label: "Mes missions", icon: ICONS.missions },
       { id: "missions", label: isBureau() ? "Gérer les missions" : "Missions du club", icon: ICONS.missions }
     ];
+    if (canManageEvents()) items.push({ id: "events-admin", label: "Événements & Compétitions", icon: ICONS.edit });
     if (isBureau() || isAssistant()) items.push({ id: "team", label: isAssistant() ? "Mon responsable" : "Mon équipe", icon: ICONS.team });
     items.push({ id: "directory", label: "Annuaire", icon: ICONS.directory });
     items.push({ id: "forum", label: "Forums", icon: ICONS.forum });
@@ -234,7 +242,7 @@
       dashboard: ["Tableau de bord", "Votre espace personnel — contenu à personnaliser selon vos missions"],
       profile: ["Mon profil", "Photo de profil, informations personnelles et mot de passe"],
       "my-missions": ["Mes missions", "Les tâches qui vous sont assignées"],
-      missions: [isBureau() ? "Gérer les missions" : "Missions du club", isBureau() ? "Créez et suivez les missions de votre équipe" : "Missions communes du club"],
+      missions: [isBureau() ? "Gérer les missions" : "Missions du club", (isAdminBureau() || isTech()) ? "Assignez des missions à chaque membre du bureau et suivez leur avancement" : isBureau() ? "Créez et suivez les missions de votre équipe" : "Missions communes du club"],
       team: [isAssistant() ? "Mon responsable" : "Mon équipe", isAssistant() ? "Le membre du bureau auquel vous êtes rattaché" : "Vos assistants rattachés"],
       directory: ["Annuaire des membres", "Bureau, assistants et membres actifs"],
       forum: ["Forums", "Échanges entre tous les membres et discussions privées de chaque pôle"],
@@ -242,6 +250,7 @@
       applications: ["Inscriptions du site", "Seul le technicien peut les voir et les transmettre à la Responsable RH"],
       recruitment: ["Recrutement RH", "Inscriptions transmises par le technicien"],
       "site-editor": ["Éditeur de l'accueil", "Modifiez tout le contenu de index.html (technicien uniquement)"],
+      "events-admin": ["Événements & Compétitions", "Publier sur le site, suivre les publications et aperçu des événements anciens"],
       posts: ["Postes & membres", "Libérer un poste unique lors d'un changement ou à l'année suivante"]
     };
     setHeader((titles[v] || ["Espace membre", ""])[0], (titles[v] || ["Espace membre", ""])[1]);
@@ -258,6 +267,7 @@
       case "applications": renderApplications(content); break;
       case "recruitment": renderRecruitment(content); break;
       case "site-editor": renderSiteEditor(content); break;
+      case "events-admin": renderEventsAdmin(content); break;
       case "posts": renderPosts(content); break;
       default: content.innerHTML = emptyState("Vue introuvable", "");
     }
@@ -355,11 +365,12 @@
     document.getElementById("profile-form").addEventListener("submit", async e => {
       e.preventDefault();
       const f = e.target;
+      if (!isValidPhone216(f.phone.value)) { toast("Numéro invalide : +216 suivi de 8 chiffres.", true); return; }
       await action(async () => {
         const { error } = await S.db.from("profiles").update({
           first_name: f.first_name.value.trim(),
           last_name: f.last_name.value.trim(),
-          phone: f.phone.value.trim() || null,
+          phone: normalizePhone(f.phone.value),
           bio: f.bio.value.trim() || null
         }).eq("id", S.user.id);
         if (error) throw error;
@@ -461,18 +472,32 @@
   }
 
   function missionModal(prefill) {
-    const choices = S.profiles.map(p => '<option value="' + esc(p.id) + '">' + esc(p.full_name) + ' — ' + esc(postLabel(p.post_id)) + '</option>').join("");
-    const scopeChoices = isBureau()
-      ? '<option value="' + esc(S.user.id) + '">Mon équipe (' + esc(postLabel(S.profile.post_id)) + ')</option><option value="">Club (tous les membres)</option>'
-      : '<option value="">Club (tous les membres)</option>';
+    const sortOf = p => { const ps = S.posts.find(x => x.id === p.post_id); return ps ? ps.sort_order : 999; };
+    const bureauMembers = S.profiles
+      .filter(p => p.role === "bureau" || p.role === "admin_bureau")
+      .slice().sort((a, b) => sortOf(a) - sortOf(b));
+    const orderedProfiles = bureauMembers.concat(S.profiles.filter(p => p.role !== "bureau" && p.role !== "admin_bureau"));
+    const choices = orderedProfiles.map(p => '<option value="' + esc(p.id) + '">' + esc(p.full_name) + ' — ' + esc(postLabel(p.post_id)) + '</option>').join("");
+
+    let scopeChoices;
+    if (isAdminBureau() || isTech()) {
+      // Président / Vice-président (et technicien) : toutes les équipes du bureau au choix
+      scopeChoices = '<option value="">Club (tous les membres)</option>' +
+        bureauMembers.map(bm => '<option value="' + esc(bm.id) + '">Bureau — ' + esc(bm.full_name) + ' (' + esc(postLabel(bm.post_id)) + ')</option>').join("");
+    } else if (isBureau()) {
+      scopeChoices = '<option value="' + esc(S.user.id) + '">Mon équipe (' + esc(postLabel(S.profile.post_id)) + ')</option><option value="">Club (tous les membres)</option>';
+    } else {
+      scopeChoices = '<option value="">Club (tous les membres)</option>';
+    }
+
     openModal(
       '<h2>Nouvelle mission</h2>' +
       '<form id="mission-form" class="p-form">' +
         '<div class="field"><label>Titre</label><input class="p-input" name="title" required placeholder="Ex. Préparer l’affiche de l’événement"></div>' +
         '<div class="field"><label>Description</label><textarea class="p-textarea" name="description" placeholder="Objectifs, livrables, liens utiles…"></textarea></div>' +
         '<div class="auth-row">' +
-          '<div class="field"><label>Portée</label><select class="p-select" name="scope">' + scopeChoices + '</select></div>' +
-          '<div class="field"><label>Assigner à</label><select class="p-select" name="assigned_to"><option value="">Personne / à réclamer</option>' + choices + '</select></div>' +
+          '<div class="field"><label>Équipe concernée (portée)</label><select class="p-select" name="scope">' + scopeChoices + '</select></div>' +
+          '<div class="field"><label>Assigner à</label><select class="p-select" name="assigned_to"><option value="">Personne / toute l’équipe</option>' + choices + '</select></div>' +
         '</div>' +
         '<div class="auth-row">' +
           '<div class="field"><label>Priorité</label><select class="p-select" name="priority"><option value="medium">Moyenne</option><option value="high">Haute</option><option value="low">Basse</option></select></div>' +
@@ -483,6 +508,23 @@
     );
     const f = document.getElementById("mission-form");
     if (prefill && prefill.assigned_to) f.assigned_to.value = prefill.assigned_to;
+    if (prefill && prefill.scope_manager_id !== undefined) f.scope.value = prefill.scope_manager_id || "";
+
+    // Quand on choisit une personne à qui assigner la mission, sélectionne automatiquement son équipe de rattachement
+    f.assigned_to.addEventListener("change", () => {
+      const uid = f.assigned_to.value;
+      if (!uid || !f.scope.options) return;
+      const person = profileById(uid);
+      if (!person) return;
+      let teamId = null;
+      if (person.role === "bureau" || person.role === "admin_bureau") teamId = person.id;
+      else {
+        const link = S.teamLinks.find(l => l.assistant_id === person.id);
+        if (link) teamId = link.manager_id;
+      }
+      if (teamId && Array.from(f.scope.options).some(o => o.value === teamId)) f.scope.value = teamId;
+    });
+
     f.addEventListener("submit", async e => {
       e.preventDefault();
       const scope = isBureau() ? (f.scope.value || null) : null;
@@ -817,6 +859,207 @@
         await loadAll(); renderView();
       }, "Accueil réinitialisé");
     });
+  }
+
+  /* ---------- ÉVÉNEMENTS & COMPÉTITIONS (PRÉSIDENT / VICE-PRÉSIDENT / TECHNICIEN) ---------- */
+  const HISTORIC_EVENTS = [
+    { title: "HackSprint FSTSBZ", date: "2026-04-25", kind: "Compétition" },
+    { title: "Journée d'intégration", date: "2026-10-14", kind: "Événement" },
+    { title: "Journée ouverte — collaboration avec le Club Air-FST", date: "2026-11-01", kind: "Événement" },
+    { title: "Tech Day — ACM FST-SBZ × IZ Academy", date: "2026-12-02", kind: "Événement" }
+  ];
+
+  function fmtDay(d) {
+    if (!d) return "Date à préciser";
+    return A.formatDate(String(d).slice(0, 10) + "T00:00:00");
+  }
+
+  async function saveEventForm(formDataObj, file, existing) {
+    let posterUrl = formDataObj.poster_url || (existing ? existing.poster_url : null);
+    if (file) {
+      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+      const path = "posters/" + Date.now() + "-" + Math.floor(Math.random() * 100000) + "." + ext;
+      const { error: upErr } = await S.db.storage.from("events").upload(path, file, { contentType: file.type || "image/jpeg" });
+      if (upErr) throw new Error("Upload de l'affiche impossible : " + upErr.message);
+      const { data: pub } = S.db.storage.from("events").getPublicUrl(path);
+      posterUrl = pub.publicUrl;
+    }
+    const link = formDataObj.link ? (/^https?:\/\//i.test(formDataObj.link) ? formDataObj.link : "https://" + formDataObj.link) : null;
+    const payload = {
+      kind: formDataObj.kind,
+      title: formDataObj.title.trim(),
+      description: formDataObj.description.trim() || null,
+      location: formDataObj.location.trim() || null,
+      event_date: formDataObj.event_date || null,
+      status: formDataObj.status,
+      link: link,
+      poster_url: posterUrl,
+      updated_at: new Date().toISOString()
+    };
+    if (existing) {
+      const { error } = await S.db.from("events").update(payload).eq("id", existing.id);
+      if (error) throw error;
+    } else {
+      const { error } = await S.db.from("events").insert(Object.assign(payload, { created_by: S.user.id }));
+      if (error) throw error;
+    }
+  }
+
+  function eventEditModal(ev) {
+    openModal(
+      '<h2>Modifier : ' + esc(ev.title) + '</h2>' +
+      '<form id="event-edit-form" class="p-form">' +
+        '<div class="auth-row">' +
+          '<div class="field"><label>Type</label><select class="p-select" name="kind">' +
+            '<option value="event"' + (ev.kind === "event" ? " selected" : "") + '>Événement</option>' +
+            '<option value="competition"' + (ev.kind === "competition" ? " selected" : "") + '>Compétition</option></select></div>' +
+          '<div class="field"><label>Statut</label><select class="p-select" name="status">' +
+            '<option value="upcoming"' + (ev.status === "upcoming" ? " selected" : "") + '>À venir</option>' +
+            '<option value="finished"' + (ev.status === "finished" ? " selected" : "") + '>Terminé (badge rouge)</option></select></div>' +
+        '</div>' +
+        '<div class="field"><label>Titre</label><input class="p-input" name="title" required value="' + esc(ev.title) + '"></div>' +
+        '<div class="auth-row">' +
+          '<div class="field"><label>Date</label><input class="p-input" type="date" name="event_date" value="' + esc(ev.event_date || "") + '"></div>' +
+          '<div class="field"><label>Lieu</label><input class="p-input" name="location" value="' + esc(ev.location || "") + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>Description</label><textarea class="p-textarea" name="description">' + esc(ev.description || "") + '</textarea></div>' +
+        '<div class="field"><label>Lien (inscription / infos)</label><input class="p-input" name="link" value="' + esc(ev.link || "") + '"></div>' +
+        '<div class="field"><label>Remplacer l’affiche (optionnel)</label><input class="p-input" type="file" name="poster_file" accept="image/*">' +
+          (ev.poster_url ? '<small class="field-hint">Une affiche est déjà associée. Choisir un fichier la remplacera.</small>' : '') + '</div>' +
+        '<div class="p-row"><button type="submit" class="p-btn primary">Enregistrer</button><button type="button" class="p-btn" data-close-modal>Annuler</button></div>' +
+      '</form>'
+    );
+    const f = document.getElementById("event-edit-form");
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      await action(async () => {
+        await saveEventForm({
+          kind: f.kind.value, status: f.status.value, title: f.title.value,
+          event_date: f.event_date.value, location: f.location.value,
+          description: f.description.value, link: f.link.value.trim(), poster_url: ev.poster_url
+        }, f.poster_file.files[0] || null, ev);
+        closeModal(); await loadAll(); renderView();
+      }, "Publication modifiée").catch(() => {});
+    });
+  }
+
+  function renderEventsAdmin(el) {
+    if (!canManageEvents()) {
+      el.innerHTML = emptyState("Accès réservé", "La publication d'événements et de compétitions est réservée au Président et au Vice-président (et au technicien).");
+      return;
+    }
+
+    const items = S.events.slice().sort((a, b) => String(b.event_date || "").localeCompare(String(a.event_date || "")));
+    const publishedPast = items.filter(e => e.status === "finished");
+    const pastRows = [
+      ...publishedPast.map(e => ({ title: e.title, date: e.event_date, kind: e.kind === "competition" ? "Compétition" : "Événement", origin: "Publication du site" })),
+      ...HISTORIC_EVENTS.map(h => ({ title: h.title, date: h.date, kind: h.kind, origin: "Historique du club" }))
+    ].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+    el.innerHTML = '<div class="p-stack">' +
+      // FORMULAIRE DE PUBLICATION
+      '<div class="p-card">' +
+        '<div class="p-card-head"><h3>Publier un nouvel événement ou une compétition</h3>' +
+          '<a class="p-btn sm" href="../index.html#events" target="_blank" rel="noopener">Voir le site public ↗</a></div>' +
+        '<p class="p-muted" style="margin-top:-.4rem">Dès publication, le contenu apparaît automatiquement sur la page d’accueil (section Events ou Competitions), visible par tout le public.</p>' +
+        '<form id="event-create-form" class="p-form">' +
+          '<div class="auth-row">' +
+            '<div class="field"><label>Type</label><select class="p-select" name="kind"><option value="event">Événement</option><option value="competition">Compétition</option></select></div>' +
+            '<div class="field"><label>Statut</label><select class="p-select" name="status"><option value="upcoming">À venir (Upcoming)</option><option value="finished">Terminé (affiche « Terminé » en rouge)</option></select></div>' +
+          '</div>' +
+          '<div class="field"><label>Titre *</label><input class="p-input" name="title" required placeholder="Ex. Workshop Intelligence Artificielle"></div>' +
+          '<div class="auth-row">' +
+            '<div class="field"><label>Date *</label><input class="p-input" type="date" name="event_date" required></div>' +
+            '<div class="field"><label>Lieu</label><input class="p-input" name="location" placeholder="Ex. Sidi Bouzid / FST / En ligne"></div>' +
+          '</div>' +
+          '<div class="field"><label>Description</label><textarea class="p-textarea" name="description" placeholder="Objectifs, programme, intervenants, détails pour les participants…"></textarea></div>' +
+          '<div class="auth-row">' +
+            '<div class="field"><label>Affiche (image JPG/PNG, optionnel)</label><input class="p-input" type="file" name="poster_file" accept="image/*"></div>' +
+            '<div class="field"><label>Ou URL de l’affiche (optionnel)</label><input class="p-input" name="poster_url" placeholder="https://..."></div>' +
+          '</div>' +
+          '<div class="field"><label>Lien d’inscription ou d’information (optionnel)</label><input class="p-input" name="link" placeholder="https://forms.gle/..."></div>' +
+          '<div><button type="submit" class="p-btn primary">Publier sur le site</button></div>' +
+        '</form>' +
+      '</div>' +
+
+      // LISTE DES PUBLICATIONS
+      '<div class="p-card">' +
+        '<div class="p-card-head"><h3>Publications sur le site (' + items.length + ')</h3>' +
+          badge(items.filter(x => x.status !== "finished").length + " à venir", "green") + '</div>' +
+        (items.length
+          ? '<div class="p-list">' + items.map(ev => {
+              const creator = profileById(ev.created_by);
+              return '<div class="p-item" style="align-items:flex-start">' +
+                (ev.poster_url ? '<img src="' + esc(ev.poster_url) + '" alt="" style="width:56px;height:72px;object-fit:cover;border-radius:.4rem;flex-shrink:0">' : avatarHTML(ev.created_by ? (creator || S.profile) : S.profile)) +
+                '<div class="p-item-main">' +
+                  '<div class="p-row">' + '<strong>' + esc(ev.title) + '</strong>' +
+                    badge(ev.kind === "competition" ? "Compétition" : "Événement", ev.kind === "competition" ? "amber" : "") +
+                    (ev.status === "finished" ? badge("Terminé", "red") : badge("À venir", "green")) +
+                  '</div>' +
+                  (ev.description ? '<p>' + esc(ev.description) + '</p>' : '') +
+                  '<div class="p-item-meta"><span>Date : ' + esc(fmtDay(ev.event_date)) + '</span>' +
+                    (ev.location ? '<span>Lieu : ' + esc(ev.location) + '</span>' : '') +
+                    (creator ? '<span>Publié par : ' + esc(creator.full_name) + '</span>' : '') + '</div>' +
+                '</div>' +
+                '<div class="p-row" style="flex-direction:column;align-items:stretch;gap:.35rem">' +
+                  '<button type="button" class="p-btn sm" data-ev-toggle="' + esc(ev.id) + '">' + (ev.status === "finished" ? "Remettre à venir" : "Marquer Terminé") + '</button>' +
+                  '<button type="button" class="p-btn sm" data-ev-edit="' + esc(ev.id) + '">Modifier</button>' +
+                  '<button type="button" class="p-btn sm danger" data-ev-del="' + esc(ev.id) + '">Supprimer</button>' +
+                '</div>' +
+              '</div>';
+            }).join("") + '</div>'
+          : emptyState("Aucune publication pour l'instant", "Utilisez le formulaire ci-dessus pour publier votre premier événement ou compétition sur le site public.")) +
+      '</div>' +
+
+      // APERÇU DES ÉVÉNEMENTS ANCIENS
+      '<div class="p-card">' +
+        '<div class="p-card-head"><h3>Aperçu des événements anciens (' + pastRows.length + ')</h3>' +
+          badge("Événements & compétitions passés", "green") + '</div>' +
+        '<div class="p-table-wrap"><table class="p-table"><thead><tr><th>Date</th><th>Type</th><th>Événement / Compétition</th><th>Source</th><th>Statut</th></tr></thead><tbody>' +
+          pastRows.map(r => '<tr><td>' + esc(fmtDay(r.date)) + '</td><td>' + esc(r.kind) + '</td>' +
+            '<td><strong>' + esc(r.title) + '</strong></td><td>' + esc(r.origin) + '</td>' +
+            '<td>' + badge("Terminé", "red") + '</td></tr>').join("") +
+        '</tbody></table></div>' +
+      '</div>' +
+    '</div>';
+
+    document.getElementById("event-create-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = e.target;
+      if (!f.title.value.trim()) { toast("Le titre est obligatoire.", true); return; }
+      await action(async () => {
+        await saveEventForm({
+          kind: f.kind.value, status: f.status.value, title: f.title.value,
+          event_date: f.event_date.value, location: f.location.value,
+          description: f.description.value, link: f.link.value.trim(), poster_url: f.poster_url.value.trim()
+        }, f.poster_file.files[0] || null, null);
+        await loadAll(); renderView();
+      }, "Publié sur le site public !").catch(() => {});
+    });
+
+    el.querySelectorAll("[data-ev-toggle]").forEach(btn => btn.addEventListener("click", async () => {
+      const ev = items.find(x => x.id === btn.dataset.evToggle);
+      if (!ev) return;
+      await action(async () => {
+        const { error } = await S.db.from("events").update({ status: ev.status === "finished" ? "upcoming" : "finished" }).eq("id", ev.id);
+        if (error) throw error;
+        await loadAll(); renderView();
+      }, ev.status === "finished" ? "Marqué à venir" : "Marqué Terminé").catch(() => {});
+    }));
+
+    el.querySelectorAll("[data-ev-edit]").forEach(btn => btn.addEventListener("click", () => {
+      const ev = items.find(x => x.id === btn.dataset.evEdit);
+      if (ev) eventEditModal(ev);
+    }));
+
+    el.querySelectorAll("[data-ev-del]").forEach(btn => btn.addEventListener("click", async () => {
+      if (!confirm("Supprimer cette publication du site public ?")) return;
+      await action(async () => {
+        const { error } = await S.db.from("events").delete().eq("id", btn.dataset.evDel);
+        if (error) throw error;
+        await loadAll(); renderView();
+      }, "Publication supprimée").catch(() => {});
+    }));
   }
 
   /* ---------- POSTS & MEMBERS (TECHNICIEN) ---------- */

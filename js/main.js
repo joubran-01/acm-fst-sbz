@@ -261,12 +261,49 @@
       motivation.addEventListener("input", () => { count.textContent = motivation.value.length + " / 2000"; });
     }
 
+    const isGmail = (v) => /^[^\s@]+@gmail\.com$/i.test(String(v || "").trim());
+    const defaultEmailError = "Please enter a Gmail address ending with @gmail.com.";
+    const normalizePhone = (v) => String(v || "").replace(/[\s.\-()]/g, "");
+    const isValidPhone216 = (v) => /^\+216\d{8}$/.test(normalizePhone(v));
+
+    // Live feedback on the email and phone fields
+    form.email.addEventListener("input", () => {
+      const wrap = form.email.closest(".form-field");
+      const msgEl = wrap ? wrap.querySelector(".error-msg") : null;
+      if (msgEl) msgEl.textContent = defaultEmailError;
+      if (isGmail(form.email.value)) {
+        if (wrap) wrap.classList.remove("invalid");
+        form.email.setAttribute("aria-invalid", "false");
+      }
+    });
+    form.phone.addEventListener("input", () => {
+      const wrap = form.phone.closest(".form-field");
+      if (isValidPhone216(form.phone.value)) {
+        if (wrap) wrap.classList.remove("invalid");
+        form.phone.setAttribute("aria-invalid", "false");
+      }
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       let valid = true;
       form.querySelectorAll("[required]").forEach(field => {
         const wrap = field.closest(".form-field");
-        const ok = field.value.trim() !== "" && field.checkValidity();
+        let ok = field.value.trim() !== "" && field.checkValidity();
+        if (field.name === "email" && !isGmail(field.value)) {
+          ok = false;
+          const msgEl = wrap ? wrap.querySelector(".error-msg") : null;
+          if (msgEl) msgEl.textContent = field.value.trim() === ""
+            ? "Please enter your Gmail address (@gmail.com)."
+            : "Only Gmail addresses ending with @gmail.com are accepted (no @outlook, @yahoo, etc.).";
+        }
+        if (field.name === "phone" && !isValidPhone216(field.value)) {
+          ok = false;
+          const msgEl = wrap ? wrap.querySelector(".error-msg") : null;
+          if (msgEl) msgEl.textContent = field.value.trim() === ""
+            ? "Please enter your phone number (+216 followed by 8 digits)."
+            : "Phone must start with +216 followed by exactly 8 digits (e.g. +216 20 123 456).";
+        }
         if (wrap) wrap.classList.toggle("invalid", !ok);
         field.setAttribute("aria-invalid", String(!ok));
         if (!ok) valid = false;
@@ -280,7 +317,7 @@
       const payload = {
         fullName: form.fullName.value.trim(),
         email: form.email.value.trim(),
-        phone: form.phone.value.trim(),
+        phone: normalizePhone(form.phone.value),
         fieldOfStudy: form.fieldOfStudy.value.trim(),
         experience: form.experience.value.trim(),
         motivation: form.motivation.value.trim(),
@@ -329,6 +366,16 @@
         form.querySelectorAll(".form-field").forEach(w => w.classList.remove("invalid"));
         form.querySelectorAll("[aria-invalid]").forEach(f => f.setAttribute("aria-invalid", "false"));
       } catch (err) {
+        const errText = String((err && err.message) || err || "");
+        if (errText.toLowerCase().indexOf("gmail") !== -1) {
+          const wrap = form.email.closest(".form-field");
+          const msgEl = wrap ? wrap.querySelector(".error-msg") : null;
+          if (msgEl) msgEl.textContent = "Only Gmail addresses ending with @gmail.com are accepted.";
+          if (wrap) wrap.classList.add("invalid");
+          form.email.setAttribute("aria-invalid", "true");
+          form.email.focus();
+          return;
+        }
         if (success) {
           success.className = "form-success show";
           success.style.borderColor = "#c0281f66";
