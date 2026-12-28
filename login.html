@@ -75,10 +75,12 @@
         <div class="field">
           <label for="signup-email">Gmail</label>
           <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="prenom.nom@gmail.com" required>
+          <small class="field-hint">Obligatoire : une adresse qui se termine par @gmail.com (ex. prenom.nom@gmail.com).</small>
         </div>
         <div class="field">
           <label for="signup-phone">Numéro de téléphone</label>
-          <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+216 XX XXX XXX" required>
+          <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+216 XX XXX XXX" pattern="\+216[0-9]{8}" title="+216 suivi de 8 chiffres (ex. +21620123456)" required>
+          <small class="field-hint">Obligatoire : +216 suivi de 8 chiffres (ex. +216 20 123 456).</small>
         </div>
         <div class="field">
           <label for="signup-post">Poste dans le club</label>
@@ -99,7 +101,6 @@
           <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe" minlength="8" required>
         </div>
         <button type="submit" class="btn-amber auth-submit"><span>Créer mon compte <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>
-        <p class="auth-switch">Déjà membre ? <button type="button" class="link-btn" data-go="signin">Se connecter</button></p>
       </form>
 
       <div id="auth-info" class="auth-info" hidden></div>

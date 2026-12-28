@@ -54,15 +54,17 @@
             </div>
 
             <div class="form-field">
-              <label for="email">Email <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-              <p class="error-msg">Please enter a valid email address.</p>
+              <label for="email">Email (Gmail required) <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@gmail.com" required>
+              <p class="help">Only an address ending with @gmail.com is accepted (e.g. yourname@gmail.com).</p>
+              <p class="error-msg">Please enter a Gmail address ending with @gmail.com.</p>
             </div>
 
             <div class="form-field">
-              <label for="phone">Phone number <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+212 6XX XXX XXX" required>
-              <p class="error-msg">Please enter your phone number.</p>
+              <label for="phone">Phone number (+216) <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+216 XX XXX XXX" required>
+              <p class="help">Must start with +216 followed by 8 digits (e.g. +216 20 123 456).</p>
+              <p class="error-msg">Please enter a phone number starting with +216 followed by 8 digits.</p>
             </div>
 
             <div class="form-field">
