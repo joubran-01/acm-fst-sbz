@@ -3,6 +3,8 @@
    Inspired by acminsat.tn: deep ink navy, cyan/blue gradient, amber accent
    ========================================================================== */
 
+[hidden] { display: none !important; }
+
 :root {
   --radius: 0.75rem;
   --brand-cyan: #00a7c7;
